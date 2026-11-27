@@ -18,8 +18,6 @@ Python-Web3-Deploy/
 ├── contracts/
 │   └── SimpleStorage.sol
 ├── deploy.py
-├── .gitignore
-├── README.md
 └── compiled_code.json (generated)
 ```
 
@@ -79,12 +77,4 @@ The program reads the Solidity source, installs Solidity Compiler 0.8.20, compil
 
 The terminal should report successful compilation, blockchain connection, transaction confirmation, contract address, and stored value (initially `100`). Exact transaction details will differ.
 
-## 5. Deactivate the virtual environment
 
-```bash
-deactivate
-```
-
-## Security note
-
-Use only local test keys. Never upload your real wallet private key or your `.env` file to GitHub.

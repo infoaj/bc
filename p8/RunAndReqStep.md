@@ -9,6 +9,8 @@
 - Python (Microsoft)
 - Pylance (Microsoft)
 - Solidity (Juan Blanco)
+- Black Formatter (Microsoft)
+- Prettier - Code Formatter
 
 ## Steps
 
@@ -24,19 +26,12 @@ py -m venv venv
 ```
 
 ### 3. Activate virtual environment
-```powershell
-.\venv\Scripts\Activate.ps1
-```
-If PowerShell blocks activation, run:
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-```
-Then activate again.
 
 ### 4. Install packages
 ```powershell
 python -m pip install --upgrade pip
 pip install web3 py-solc-x
+pip install web3 py-solc-x black
 ```
 
 ### 5. Install Solidity compiler
@@ -49,6 +44,25 @@ python -c "from solcx import install_solc; install_solc('0.8.20')"
 npm install -g ganache
 ```
 
+### 0. aavde to j karvu -- Install Prettier for Solidity
+```powershell
+npm init -y
+npm install --save-dev prettier prettier-plugin-solidity
+```
+
+Create `.prettierrc.json` in the project folder:
+```json
+{
+  "plugins": ["prettier-plugin-solidity"]
+}
+```
+
+Format Solidity code:
+```powershell
+npx prettier --write "*.sol"
+```
+
+
 ### 7. Start Ganache
 Open another terminal:
 ```powershell
@@ -59,6 +73,16 @@ If needed:
 npx ganache --server.port 8545 --chain.chainId 1337
 ```
 Keep Ganache running.
+
+### 8. Format Python code with Black
+```powershell
+.\\venv\\Scripts\\black.exe .
+```
+Check formatting:
+```powershell
+.\\venv\\Scripts\\black.exe --check .
+```
+
 
 ### 8. Compile contract
 ```powershell
